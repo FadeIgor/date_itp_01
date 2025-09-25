@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zegar</title>
+</head>
+<body>
+    <div></div>
+    
+    <p>Data urodzin</p>
+
+    <section></section>
+
+    <script>
+        let lol = document.querySelector("div");
+        let lol2 = document.querySelector("section");
+        setInterval(() => {
+            let czas = Date.now();
+            let data = new Date(czas); 
+            //console.log(data);
+            lol.innerHTML = `Jest: ${data.toUTCString()}`;
+        }, 1000);
+        
+        let data_uro = Date.parse("August 20, 2007 00:00:00");
+        let data = Date.now();
+
+        let roznica = data_uro - data;
+
+        console.log(data_uro);
+        console.log(data);
+
+        console.log(roznica);
+
+        roznica = Math.ceil(roznica/(86400000));
+
+
+        console.log(roznica);
+
+        while(roznica < 0)
+        {
+            roznica = roznica + 365.25;
+        }
+
+        console.log(roznica);
+
+        lol2.innerHTML = `Zostalo do urodzin: ${Math.round(roznica)} dni`;
+
+    </script>
+</body>
+</html>
